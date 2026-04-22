@@ -1,0 +1,80 @@
+{
+  "name": "dsa-helper",
+  "displayName": "DSA Helper Pro – Complexity Analyzer",
+  "description": "Analyze selected code for time complexity, algorithmic patterns, and get hints directly inside VS Code.",
+  "version": "1.0.1",
+  "publisher": "krishanu-dev",
+
+  "icon": "assets/icon.png",
+
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+
+  "categories": [
+    "Education",
+    "Programming Languages"
+  ],
+
+  "keywords": [
+    "dsa",
+    "algorithm",
+    "complexity",
+    "big-o",
+    "analysis",
+    "leetcode",
+    "coding interview"
+  ],
+
+  "activationEvents": [
+    "onCommand:dsa-helper.analyzeCode"
+  ],
+
+  "main": "./extension.js",
+
+  "contributes": {
+    "commands": [
+      {
+        "command": "dsa-helper.analyzeCode",
+        "title": "Analyze DSA Code",
+        "category": "DSA Helper"
+      }
+    ],
+
+    "menus": {
+      "editor/context": [
+        {
+          "command": "dsa-helper.analyzeCode",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+
+    "keybindings": [
+      {
+        "command": "dsa-helper.analyzeCode",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d",
+        "when": "editorHasSelection"
+      }
+    ]
+  },
+
+  "galleryBanner": {
+    "color": "#0d1117",
+    "theme": "dark"
+  },
+
+  "scripts": {
+    "vscode:prepublish": "echo Ready to publish"
+  },
+
+  "devDependencies": {
+    "@types/vscode": "^1.74.0"
+  },
+
+  "author": "Krishanu Mishra",
+  "license": "ISC",
+  "type": "commonjs"
+}
